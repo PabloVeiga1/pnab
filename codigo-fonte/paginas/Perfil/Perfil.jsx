@@ -97,22 +97,6 @@ export default function Perfil() {
           >
             <FiArrowLeft size={20} />
           </button>
-
-          <div
-            className={`perfil-status-pill ${tudoConcluido ? 'completo' : ''}`}
-            title={
-              tudoConcluido
-                ? 'Todas as estátuas concluídas'
-                : 'Jornada em andamento'
-            }
-            aria-label={
-              tudoConcluido
-                ? 'Todas as estátuas concluídas'
-                : 'Jornada em andamento'
-            }
-          >
-            {tudoConcluido ? <FiCheck size={15} /> : <FiLock size={14} />}
-          </div>
         </div>
       </div>
 
