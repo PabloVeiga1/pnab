@@ -344,13 +344,18 @@ export function obterDesafio(slug) {
   return dadosDesafios[slug] || null;
 }
 
-export function isDesafioConcluido(slug) {
+export function obterDesafiosConcluidos() {
   try {
     const salvos = JSON.parse(localStorage.getItem(CHAVE_STORAGE_DESAFIOS) || '[]');
-    return Array.isArray(salvos) && salvos.includes(slug);
+    if (!Array.isArray(salvos)) return [];
+    return [...new Set(salvos.filter((slug) => Boolean(dadosDesafios[slug])))];
   } catch {
-    return false;
+    return [];
   }
+}
+
+export function isDesafioConcluido(slug) {
+  return obterDesafiosConcluidos().includes(slug);
 }
 
 export function salvarDesafioConcluido(slug) {

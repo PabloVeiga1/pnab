@@ -14,6 +14,7 @@ import NisePage from './paginas/InformacoesHomenageados/Nise/Nise.jsx'
 import PauloPage from './paginas/InformacoesHomenageados/Paulo/Paulo.jsx'
 import JorgePage from './paginas/InformacoesHomenageados/Jorge/Jorge.jsx'
 import OnboardingPage from './paginas/PaginaDeBoasVindas/PaginaDeBoasVindas.jsx'
+import Perfil from './paginas/Perfil/Perfil.jsx'
 import { MonumentosProvider } from './dados/ProvedorMonumentos.jsx'
 import ApenasEncontrado from './componentes/ApenasEncontrado.jsx'
 
@@ -62,6 +63,10 @@ const router = createBrowserRouter([
   {
     path: '/onboarding',
     element: <OnboardingPage />,
+  },
+  {
+    path: '/perfil',
+    element: <Perfil />,
   },
   {
     path: '/homenageados',

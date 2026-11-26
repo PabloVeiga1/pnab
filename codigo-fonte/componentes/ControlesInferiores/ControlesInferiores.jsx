@@ -19,7 +19,7 @@ export default function BottomControls({ onOpenProfile }) {
     if (onOpenProfile) {
       onOpenProfile();
     } else {
-      navigate("/onboarding");
+      navigate("/perfil");
     }
   }
 

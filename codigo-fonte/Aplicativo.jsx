@@ -22,7 +22,6 @@ export default function App() {
     return !onboarded || !sessionSplash
   })
 
-  const [flowStage, setFlowStage] = useState('splash')
   const [gpsStatus, setGpsStatus] = useState(() => showFlow ? 'idle' : 'searching')
 
   useEffect(() => {
@@ -44,11 +43,6 @@ export default function App() {
     setShowFlow(false)
   }
 
-  const handleOpenProfile = () => {
-    setFlowStage('avatar')
-    setShowFlow(true)
-  }
-
   const handleDestinationChange = (nextDestino) => {
     setDestino(nextDestino)
     setDestinationSelection((selection) => selection + 1)
@@ -58,8 +52,8 @@ export default function App() {
     <>
       {showFlow && (
         <OnboardingFlow
-          initialStage={flowStage}
-          skipOnboardingIfCompleted={flowStage === 'splash'}
+          initialStage="splash"
+          skipOnboardingIfCompleted={true}
           onComplete={handleFlowComplete}
         />
       )}
@@ -67,7 +61,7 @@ export default function App() {
       <main className="app-root">
         <Header gpsStatus={gpsStatus} />
         <SearchBar onSelect={handleDestinationChange} />
-        {(!showFlow || flowStage === 'avatar') && (
+        {!showFlow && (
           <Suspense fallback={<div className="map-loading" role="status">Carregando mapa...</div>}>
             <Map
               destino={destino}
@@ -76,7 +70,7 @@ export default function App() {
             />
           </Suspense>
         )}
-        <BottomControls onOpenProfile={handleOpenProfile} />
+        <BottomControls />
       </main>
     </>
   )

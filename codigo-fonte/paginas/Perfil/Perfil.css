@@ -1,0 +1,419 @@
+.perfil-page {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+
+/* ================= HERO / BANNER ================= */
+.perfil-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(138px, 36vw, 172px);
+  background-color: #e5e7eb;
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.perfil-hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 0 18px;
+}
+
+.perfil-back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: #a81d84;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(168, 29, 132, 0.28);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.perfil-back-btn:hover {
+  background-color: #921872;
+  transform: translateY(-1px);
+}
+
+.perfil-back-btn:active {
+  transform: scale(0.95);
+}
+
+.perfil-status-pill {
+  min-width: 38px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.88);
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.perfil-status-pill.completo {
+  color: #00a899;
+}
+
+/* ================= IDENTIDADE (AVATAR + CARD) ================= */
+.perfil-identidade-row {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  margin-top: -54px;
+  position: relative;
+  z-index: 2;
+}
+
+.perfil-avatar-ring {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  padding: 4px;
+  border: 3px solid #ebc6e5;
+  box-shadow: 0 6px 18px rgba(168, 29, 132, 0.14);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.perfil-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.perfil-avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.22);
+}
+
+.perfil-info-card {
+  flex: 1;
+  min-width: 0;
+  margin-left: -34px;
+  padding: 14px 12px 14px 46px;
+  background-color: #fdf2fa;
+  border: 1px solid #f3d9ee;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(168, 29, 132, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 78px;
+  box-sizing: border-box;
+}
+
+.perfil-info-texto {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.perfil-apelido {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #a81d84;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.perfil-subtitulo {
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.perfil-edit-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #fce7f3;
+  background-color: #ffffff;
+  color: #a81d84;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(168, 29, 132, 0.08);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.perfil-edit-btn:hover {
+  background-color: #fce7f3;
+  transform: scale(1.05);
+}
+
+.perfil-edit-btn:active {
+  transform: scale(0.95);
+}
+
+/* ================= CONTEÚDO PRINCIPAL ================= */
+.perfil-conteudo {
+  padding: 24px 18px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.perfil-secao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.perfil-secao-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #a81d84;
+  letter-spacing: -0.2px;
+}
+
+.perfil-secao > .perfil-secao-titulo {
+  margin-bottom: 14px;
+}
+
+.perfil-progresso-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.perfil-progresso-pill {
+  width: 11px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.perfil-progresso-pill.ativa {
+  width: 18px;
+  background-color: #a81d84;
+}
+
+/* ================= CARDS DE PROGRESSO ================= */
+.perfil-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.perfil-stat-card {
+  background-color: #f6f7f9;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.perfil-stat-icone {
+  font-size: 17px;
+  color: #6b7280;
+}
+
+.perfil-stat-valor {
+  font-size: 22px;
+  font-weight: 800;
+  color: #262626;
+  line-height: 1.1;
+}
+
+.perfil-stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+/* ================= GRID COLEÇÃO ================= */
+.perfil-colecao-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.perfil-medalha-card {
+  background-color: #f6f7f9;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 124px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.perfil-medalha-card:hover {
+  transform: translateY(-2px);
+  border-color: #ebc6e5;
+}
+
+.perfil-medalha-card:active {
+  transform: scale(0.97);
+}
+
+.perfil-medalha-card.desbloqueada {
+  background-color: #f6f7f9;
+}
+
+.perfil-medalha-icone {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perfil-medalha-icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.perfil-medalha-titulo {
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #374151;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* ================= MODAL DE MEDALHA ================= */
+.perfil-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background-color: rgba(15, 23, 42, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.perfil-modal-card {
+  width: 100%;
+  max-width: 340px;
+  background-color: #ffffff;
+  border-radius: 22px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.perfil-modal-icone {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 12px;
+}
+
+.perfil-modal-icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.perfil-modal-titulo {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #380c34;
+}
+
+.perfil-modal-descricao {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.perfil-modal-acoes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.perfil-modal-btn-primario,
+.perfil-modal-btn-secundario {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perfil-modal-btn-primario {
+  background-color: #a81d84;
+  color: #ffffff;
+}
+
+.perfil-modal-btn-secundario {
+  background-color: #fdf2f8;
+  color: #a81d84;
+}
+
+@media (max-width: 360px) {
+  .perfil-avatar-ring {
+    width: 106px;
+    height: 106px;
+  }
+
+  .perfil-identidade-row {
+    margin-top: -46px;
+  }
+
+  .perfil-info-card {
+    margin-left: -28px;
+    padding-left: 38px;
+  }
+}
