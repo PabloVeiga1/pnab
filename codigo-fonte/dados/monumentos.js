@@ -2,8 +2,8 @@ export const monumentos = [
   {
     id: 1,
     nome: "Graciliano Ramos",
-    lat: -9.66472,
-    lng: -35.70285,
+    lat: -9.6639014,
+    lng: -35.7018493,
     adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160",
     bairro: "Pajuçara",
     status: "encontrado",
