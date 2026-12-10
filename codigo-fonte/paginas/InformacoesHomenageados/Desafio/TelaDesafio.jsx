@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FiCheck, FiX } from 'react-icons/fi';
 import CabecalhoPerfil from '../CabecalhoPerfil.jsx';
+import ModalCompartilharConquista from '../CompartilharConquista/ModalCompartilharConquista.jsx';
 import { obterPerfil } from '../dadosPerfisHomenageados.js';
 import { obterDesafio, salvarDesafioConcluido } from '../dadosDesafios.js';
 import './TelaDesafio.css';
@@ -197,48 +198,15 @@ export default function TelaDesafio({ perfil: perfilProp }) {
         )}
       </footer>
 
-      {/* Modal de Conclusão / Celebração */}
-      {desafioFinalizado && (
-        <div className="desafio-modal-overlay">
-          <div className="desafio-modal-card">
-            <div className="desafio-modal-icone-wrapper">
-              <img
-                src={desafio.recompensa.icone}
-                alt={desafio.recompensa.titulo}
-                className="desafio-modal-icone"
-              />
-            </div>
-
-            <h2 className="desafio-modal-titulo">Parabéns!</h2>
-            <p className="desafio-modal-subtitulo">
-              Você concluiu o Desafio de <strong>{perfilInfo.nome}</strong>!
-            </p>
-
-            <div className="desafio-modal-conquista">
-              <span className="desafio-modal-conquista-tag">Recompensa Desbloqueada</span>
-              <strong className="desafio-modal-conquista-nome">{desafio.recompensa.titulo}</strong>
-              <p className="desafio-modal-conquista-desc">{desafio.recompensa.conquista}</p>
-            </div>
-
-            <div className="desafio-modal-botoes">
-              <button
-                type="button"
-                className="desafio-modal-btn principal"
-                onClick={handleVoltar}
-              >
-                Voltar ao Perfil
-              </button>
-              <button
-                type="button"
-                className="desafio-modal-btn secundario"
-                onClick={reiniciarDesafio}
-              >
-                Refazer Desafio
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Modal de Conclusão / Celebração com Compartilhamento */}
+      <ModalCompartilharConquista
+        aberto={desafioFinalizado}
+        perfilSlug={slug}
+        modoConclusao
+        onFechar={handleVoltar}
+        onVoltarPerfil={handleVoltar}
+        onRefazer={reiniciarDesafio}
+      />
     </div>
   );
 }

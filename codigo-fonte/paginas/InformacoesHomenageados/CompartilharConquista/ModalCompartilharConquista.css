@@ -1,0 +1,481 @@
+/* Pop-up estilizado de conclusão e compartilhamento de conquista */
+
+.modal-compartilhar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  animation: compartilharFadeIn 0.22s ease;
+}
+
+.modal-compartilhar-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.26);
+  box-sizing: border-box;
+  animation: compartilharSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-compartilhar-fechar-topo {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #efd2ec;
+  background-color: #fff7fd;
+  color: #b5179e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.modal-compartilhar-fechar-topo:hover {
+  background-color: #fce7f7;
+  transform: scale(1.06);
+}
+
+/* Cabeçalho modo conclusão */
+.modal-compartilhar-icone-wrapper {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: #fce7f7;
+  border: 3px solid #f0b9e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(181, 23, 158, 0.18);
+}
+
+.modal-compartilhar-icone {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.modal-compartilhar-titulo {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #b5179e;
+}
+
+.modal-compartilhar-subtitulo {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: #4b5563;
+  line-height: 1.38;
+}
+
+.modal-compartilhar-conquista-box {
+  background-color: #fff8fd;
+  border: 1.5px solid #f4d3ef;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.modal-compartilhar-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #cc60ad;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
+.modal-compartilhar-nome {
+  display: block;
+  font-size: 1.08rem;
+  color: #b5179e;
+  margin-bottom: 4px;
+}
+
+.modal-compartilhar-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+/* Cabeçalho modo simples (botão Compartilhar conquista no perfil) */
+.modal-compartilhar-cabecalho-simples {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding-right: 34px;
+  margin-bottom: 16px;
+}
+
+.modal-compartilhar-mini-icone {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  background-color: #fce7f7;
+  border: 2px solid #f0b9e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-compartilhar-mini-icone img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.modal-compartilhar-cabecalho-textos {
+  min-width: 0;
+}
+
+.modal-compartilhar-titulo-menor {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #b5179e;
+  line-height: 1.2;
+}
+
+.modal-compartilhar-subtitulo-menor {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  line-height: 1.25;
+}
+
+/* Seções internas */
+.modal-compartilhar-secao {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.modal-compartilhar-secao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-compartilhar-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.modal-compartilhar-secao-topo .modal-compartilhar-label {
+  margin-bottom: 0;
+}
+
+.modal-compartilhar-formato-tabs {
+  display: inline-flex;
+  background-color: #f6eff5;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.modal-compartilhar-tab {
+  border: none;
+  background: transparent;
+  color: #71717a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.modal-compartilhar-tab.ativo {
+  background-color: #b5179e;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(181, 23, 158, 0.25);
+}
+
+/* Prévia da imagem */
+.modal-compartilhar-preview-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff7fd;
+  border: 1.5px solid #efd2ec;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.modal-compartilhar-preview-img {
+  display: block;
+  max-height: 165px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.modal-compartilhar-baixar-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #efd2ec;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #b5179e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.modal-compartilhar-baixar-btn:hover {
+  background-color: #fff7fd;
+  transform: translateY(-1px);
+}
+
+/* Canais WhatsApp e Instagram (um ou ambos) */
+.modal-compartilhar-canais-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal-compartilhar-canal-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  background-color: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-sizing: border-box;
+}
+
+.modal-compartilhar-canal-card:hover {
+  border-color: #d8b4d5;
+  background-color: #fffafd;
+}
+
+.modal-compartilhar-canal-card.whatsapp.selecionado {
+  border-color: #25d366;
+  background-color: #ecfdf5;
+  color: #15803d;
+}
+
+.modal-compartilhar-canal-card.instagram.selecionado {
+  border-color: #b5179e;
+  background-color: #fdf2fa;
+  color: #a81d84;
+}
+
+.modal-compartilhar-canal-icone {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-compartilhar-canal-icone.whatsapp {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.modal-compartilhar-canal-icone.instagram {
+  background-color: #fce7f7;
+  color: #c218a5;
+}
+
+.modal-compartilhar-canal-nome {
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex: 1;
+  text-align: left;
+}
+
+.modal-compartilhar-canal-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #d1d5db;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-compartilhar-canal-card.whatsapp.selecionado .modal-compartilhar-canal-check {
+  border-color: #16a34a;
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.modal-compartilhar-canal-card.instagram.selecionado .modal-compartilhar-canal-check {
+  border-color: #b5179e;
+  background-color: #b5179e;
+  color: #ffffff;
+}
+
+/* Feedback de compartilhamento */
+.modal-compartilhar-feedback {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.modal-compartilhar-feedback.sucesso {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.modal-compartilhar-feedback.info {
+  background-color: #fff7fd;
+  border: 1px solid #efd2ec;
+  color: #86198f;
+}
+
+.modal-compartilhar-feedback.erro {
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+/* Botões de ação */
+.modal-compartilhar-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-compartilhar-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.modal-compartilhar-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.modal-compartilhar-btn.principal {
+  background-color: #b5179e;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(181, 23, 158, 0.28);
+}
+
+.modal-compartilhar-btn.principal:hover:not(:disabled) {
+  background-color: #9d1288;
+}
+
+.modal-compartilhar-btn.principal:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.modal-compartilhar-btn.instagram-passo {
+  background: linear-gradient(135deg, #b5179e 0%, #e1306c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(225, 48, 108, 0.28);
+}
+
+.modal-compartilhar-btn.link-ig {
+  background-color: #fff7fd;
+  color: #b5179e;
+  border: 1.5px solid #efd2ec;
+}
+
+.modal-compartilhar-btn.link-ig:hover {
+  background-color: #fce7f7;
+}
+
+.modal-compartilhar-btn.secundario {
+  background-color: #fdf2f8;
+  color: #a81d84;
+  border: 1px solid #f4d3ef;
+}
+
+.modal-compartilhar-btn.secundario:hover {
+  background-color: #fce7f7;
+}
+
+.modal-compartilhar-btn.texto {
+  min-height: 40px;
+  background-color: transparent;
+  color: #71717a;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.modal-compartilhar-btn.texto:hover {
+  background-color: #f9fafb;
+  color: #374151;
+}
+
+@keyframes compartilharFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes compartilharSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

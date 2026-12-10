@@ -1,14 +1,11 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import pdfUrl from "./aurelio-buarque.pdf";
 import { FiFileText } from "react-icons/fi";
 import PerfilHomenageadoLayout from "../PerfilHomenageadoLayout.jsx";
-import { isDesafioConcluido } from "../dadosDesafios.js";
+import BotaoDesafioPerfil from "../BotaoDesafioPerfil.jsx";
 import "./Aurelio.css";
 
 export default function AurelioPage() {
-  const navigate = useNavigate();
-  const concluido = isDesafioConcluido("aurelio");
 
   return (
     <PerfilHomenageadoLayout perfil="aurelio">
@@ -38,13 +35,7 @@ export default function AurelioPage() {
             <span>Biografia estendida</span>
           </span>
         </a>
-        <button
-          className={`biografia-desafio ${concluido ? "concluido" : ""}`}
-          type="button"
-          onClick={() => navigate("/rotasordenadas/aurelio/desafio")}
-        >
-          {concluido ? "Desafio Concluído ✓" : "Desafio"}
-        </button>
+        <BotaoDesafioPerfil perfil="aurelio" />
       </section>
     </PerfilHomenageadoLayout>
   );
