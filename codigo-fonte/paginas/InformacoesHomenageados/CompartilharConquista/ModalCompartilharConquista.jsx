@@ -3,6 +3,7 @@ import { FiShare2, FiX } from "react-icons/fi";
 import { obterDesafio } from "../dadosDesafios.js";
 import { obterPerfil } from "../dadosPerfisHomenageados.js";
 import {
+  LINK_INSTAGRAM_PNAB,
   baixarImagemConquista,
   criarArquivoImagem,
   gerarTextoCompartilhamento,
@@ -142,11 +143,24 @@ function ModalCompartilharConteudo({ perfilSlug, onFechar }) {
 
         {/* Imagem grande da conquista */}
         <div className="modal-compartilhar-imagem-wrap">
-          <img
-            src={imagemAtual}
-            alt={`Conquista ${desafio.recompensa.titulo} - ${perfilInfo.nome}`}
-            className="modal-compartilhar-imagem-grande"
-          />
+          <div className="modal-compartilhar-arte-frame">
+            <img
+              src={imagemAtual}
+              alt={`Conquista ${desafio.recompensa.titulo} - ${perfilInfo.nome}`}
+              className="modal-compartilhar-imagem-grande"
+            />
+
+            {formato === "stories" && (
+              <a
+                href={LINK_INSTAGRAM_PNAB}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modal-compartilhar-link-instagram"
+                aria-label="Acesse o Caminho de Bronze no Instagram"
+                title="Abrir Instagram @caminhodebronze"
+              />
+            )}
+          </div>
 
           {aviso && (
             <div className="modal-compartilhar-aviso" role="status">
@@ -161,7 +175,7 @@ function ModalCompartilharConteudo({ perfilSlug, onFechar }) {
             onClick={handleCompartilharNativo}
             disabled={compartilhando}
           >
-            <FiShare2 size={18} aria-hidden="true" />
+            <FiShare2 size={17} aria-hidden="true" />
             <span>{compartilhando ? "Abrindo..." : "Compartilhar"}</span>
           </button>
         </div>

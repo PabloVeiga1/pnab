@@ -16,9 +16,9 @@ import niseStoriesLink from "../../../Compartilha - Caminho de Bronze/Nise/whats
 import pauloFeed from "../../../Compartilha - Caminho de Bronze/Paulo/whats - Retrado/Feed.png";
 import pauloStoriesLink from "../../../Compartilha - Caminho de Bronze/Paulo/whats - Stories/Status whats.png";
 
-// Link oficial do perfil do Instagram do PNAB (informar URL definitiva futuramente)
-export const LINK_INSTAGRAM_PNAB = "";
-export const LINK_INSTAGRAM_FALLBACK = "https://www.instagram.com/";
+// Link oficial do perfil do Instagram do PNAB
+export const LINK_INSTAGRAM_PNAB = "https://www.instagram.com/caminhodebronze/";
+export const LINK_INSTAGRAM_FALLBACK = "https://www.instagram.com/caminhodebronze/";
 
 export const IMAGENS_COMPARTILHAMENTO = {
   aurelio: {
