@@ -75,13 +75,6 @@ export default function TelaDesafio({ perfil: perfilProp }) {
     }
   };
 
-  const reiniciarDesafio = () => {
-    setIndicePergunta(0);
-    setOpcaoSelecionada(null);
-    setStatusResposta('idle');
-    setDesafioFinalizado(false);
-  };
-
   return (
     <div className={`container-statue ${perfilInfo?.classeCss || ""} tela-desafio-page`}>
       {/* Cabeçalho unificado idêntico às outras telas (biografia, mídias, detalhes, sobre) */}
@@ -198,14 +191,11 @@ export default function TelaDesafio({ perfil: perfilProp }) {
         )}
       </footer>
 
-      {/* Modal de Conclusão / Celebração com Compartilhamento */}
+      {/* Tela de conquista desbloqueada com compartilhamento nativo */}
       <ModalCompartilharConquista
         aberto={desafioFinalizado}
         perfilSlug={slug}
-        modoConclusao
         onFechar={handleVoltar}
-        onVoltarPerfil={handleVoltar}
-        onRefazer={reiniciarDesafio}
       />
     </div>
   );
