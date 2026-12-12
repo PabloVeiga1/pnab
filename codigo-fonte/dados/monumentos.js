@@ -47,10 +47,11 @@ export const monumentos = [
   {
     id: 6,
     nome: "Lêdo Ivo",
-    lat: -9.65342, 
-    lng: -35.69530,
+    lat: -9.6534,
+    lng: -35.6989,
     adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160", 
     bairro: "Ponta Verde",
     status: "encontrado"
   }
 ];
+

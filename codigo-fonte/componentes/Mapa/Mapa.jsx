@@ -433,6 +433,10 @@ export default function Map({ destino, destinationSelection, onLocationStatusCha
       }
     : null;
 
+  const popupMonumento = openPopup && openPopup !== "user"
+    ? monumentos.find((monumento) => monumento.id === openPopup)
+    : null;
+
   // Tela de Carregamento inicial (Caminho de Bronze)
   if (!initialCenter || !splashFinished) {
     return (
@@ -478,30 +482,40 @@ export default function Map({ destino, destinationSelection, onLocationStatusCha
             </MarkerSuave>
           )}
 
-          {/* Destino e Rota */}
-          {destino && (
-            <>
-              <Marker longitude={destino.lng} latitude={destino.lat} anchor="bottom">
+          {/* Marcadores de todas as estátuas */}
+          {monumentos.map((monumento) => (
+            <Marker
+              key={monumento.id}
+              longitude={monumento.lng}
+              latitude={monumento.lat}
+              anchor="bottom"
+            >
+              <div className="monument-marker">
+                <span className="monument-marker-label">{monumento.nome}</span>
                 <button
                   type="button"
                   className="destination-marker"
-                  aria-label={`Mostrar destino ${destino.nome}`}
-                  onClick={() => setOpenPopup("destination")}
+                  aria-label={
+                    destino?.id === monumento.id
+                      ? `Mostrar destino ${monumento.nome}`
+                      : `Mostrar ${monumento.nome}`
+                  }
+                  onClick={() => setOpenPopup(monumento.id)}
                 >
                   <FaMapMarkerAlt />
                 </button>
-              </Marker>
-              {openPopup === "destination" && (
-                <Popup
-                  longitude={destino.lng}
-                  latitude={destino.lat}
-                  anchor="bottom"
-                  onClose={() => setOpenPopup(null)}
-                >
-                  {destino.nome}
-                </Popup>
-              )}
-            </>
+              </div>
+            </Marker>
+          ))}
+          {popupMonumento && (
+            <Popup
+              longitude={popupMonumento.lng}
+              latitude={popupMonumento.lat}
+              anchor="bottom"
+              onClose={() => setOpenPopup(null)}
+            >
+              {popupMonumento.nome}
+            </Popup>
           )}
           {position && openPopup === "user" && (
             <Popup
