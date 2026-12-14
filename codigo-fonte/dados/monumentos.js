@@ -11,9 +11,9 @@ export const monumentos = [
   {
     id: 2,
     nome: "Aurélio Buarque de Holanda",
-    lat: -9.66318,
-    lng: -35.70180,
-    adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160",
+    lat: -9.6627249,
+    lng: -35.6958996,
+    adress:"Avenida Álvaro Otacílio - Ponta Verde, Maceió - AL",
     bairro: "Pajuçara",
     status: "encontrado",
   },
@@ -21,7 +21,7 @@ export const monumentos = [
     id: 3,
     nome: "Jorge de Lima",
     lat: -9.66808,
-    lng: -35.73812,
+    lng: -35.73366,
     adress: "Praça Visconde de Sinimbu - Centro, Maceió - AL, 57020-090",
     bairro: "Centro",
     status: "encontrado"
@@ -29,18 +29,18 @@ export const monumentos = [
   {
     id: 4,
     nome: "Paulo Gracindo",
-    lat: -9.67057,
-    lng: -35.72089,
-    adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160", 
+    lat: -9.6680,
+    lng: -35.7136,
+    adress:"Avenida Doutor Antônio Gouveia - Pajuçara, Maceió - AL",
     bairro: "Cruz das Almas",
     status: "encontrado"
   },
   {
     id: 5,
     nome: "Nise da Silveira",
-    lat: -9.64727,
-    lng: -35.70030,
-    adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160",
+    lat: -9.6473011,
+    lng: -35.7002845,
+    adress:"Corredor Vera Arruda - Jatiúca, Maceió - AL",
     bairro: "Ponta Verde",
     status: "encontrado"
   },
@@ -54,4 +54,3 @@ export const monumentos = [
     status: "encontrado"
   }
 ];
-
