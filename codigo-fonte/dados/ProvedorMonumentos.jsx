@@ -20,7 +20,7 @@ function carregarMonumentos() {
   }
 }
 
-export function MonumentosProvider({ children }) {
+export function MonumentosProvider({ children = null } = {}) {
   const [monumentos, setMonumentos] = useState(carregarMonumentos);
 
   useEffect(() => {

@@ -6,7 +6,7 @@ export const monumentos = [
     lng: -35.7018493,
     adress:"Av. Silvio Carlos Viana - Pajuçara, Maceió - AL, 57035-160",
     bairro: "Pajuçara",
-    status: "encontrado",
+    status: "não encontrado",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const monumentos = [
     lng: -35.6958996,
     adress:"Avenida Álvaro Otacílio - Ponta Verde, Maceió - AL",
     bairro: "Pajuçara",
-    status: "encontrado",
+    status: "não encontrado",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const monumentos = [
     lng: -35.73366,
     adress: "Praça Visconde de Sinimbu - Centro, Maceió - AL, 57020-090",
     bairro: "Centro",
-    status: "encontrado"
+    status: "não encontrado"
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const monumentos = [
     lng: -35.7136,
     adress:"Avenida Doutor Antônio Gouveia - Pajuçara, Maceió - AL",
     bairro: "Cruz das Almas",
-    status: "encontrado"
+    status: "não encontrado"
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ export const monumentos = [
     lng: -35.7002845,
     adress:"Corredor Vera Arruda - Jatiúca, Maceió - AL",
     bairro: "Ponta Verde",
-    status: "encontrado"
+    status: "não encontrado"
   },
   {
     id: 6,

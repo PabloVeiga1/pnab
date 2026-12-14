@@ -93,7 +93,7 @@ function readLastKnownPosition() {
 }
 
 // Componente que anima o pino do mapa de forma fluida
-function MarkerSuave({ position, children }) {
+function MarkerSuave({ position = [-9.6658, -35.7352], children = null } = {}) {
   const [animatedPosition, setAnimatedPosition] = useState(position);
   const posAtual = useRef(position);
   const animacao = useRef(null);
@@ -137,7 +137,11 @@ function MarkerSuave({ position, children }) {
 }
 
 // COMPONENTE PRINCIPAL
-export default function Map({ destino, destinationSelection, onLocationStatusChange }) {
+export default function Map({
+  destino = null,
+  destinationSelection = 0,
+  onLocationStatusChange = null,
+} = {}) {
   const { monumentos, marcarEncontrado } = useMonumentos();
   const [position, setPosition] = useState(readLastKnownPosition);
   const [initialCenter, setInitialCenter] = useState(() => (
@@ -174,7 +178,7 @@ export default function Map({ destino, destinationSelection, onLocationStatusCha
       .filter((monumento) => monumento.status === "encontrado")
       .map((monumento) => monumento.id)
   ));
-  const discoveryConfirmations = useRef(new Map());
+  const discoveryConfirmations = useRef(new globalThis.Map());
   const mapRef = useRef(null);
   const routedOnce = useRef(null);
 
