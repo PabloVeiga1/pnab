@@ -174,8 +174,13 @@ export default function Map({ destino, destinationSelection, onLocationStatusCha
       .filter((monumento) => monumento.status === "encontrado")
       .map((monumento) => monumento.id)
   ));
+  const discoveryConfirmations = useRef(new Map());
   const mapRef = useRef(null);
   const routedOnce = useRef(null);
+
+  const DISCOVERY_RADIUS_METERS = 30;
+  const DISCOVERY_MAX_ACCURACY_METERS = 20;
+  const DISCOVERY_CONFIRMATION_COUNT = 3;
 
   const acceptLocation = useCallback((location, recenter = false) => {
     const accuracy = location.coords.accuracy;
@@ -194,18 +199,33 @@ export default function Map({ destino, destinationSelection, onLocationStatusCha
         : null
     );
 
-    if (accuracy <= 30) {
-      const nearbyMonument = monumentosRef.current.find((monumento) => (
-        monumento.status !== "encontrado"
-        && !discoveredIds.current.has(monumento.id)
-        && distanceBetween(nextPos, [monumento.lat, monumento.lng]) <= 20
-      ));
+    if (accuracy <= DISCOVERY_MAX_ACCURACY_METERS) {
+      monumentosRef.current.forEach((monumento) => {
+        if (
+          monumento.status === "encontrado"
+          || discoveredIds.current.has(monumento.id)
+        ) {
+          discoveryConfirmations.current.delete(monumento.id);
+          return;
+        }
 
-      if (nearbyMonument) {
-        discoveredIds.current.add(nearbyMonument.id);
-        marcarEncontradoRef.current(nearbyMonument.id);
-        setDiscoveredMonument(nearbyMonument);
-      }
+        const distance = distanceBetween(nextPos, [monumento.lat, monumento.lng]);
+        if (distance <= DISCOVERY_RADIUS_METERS) {
+          const confirmations = (
+            discoveryConfirmations.current.get(monumento.id) ?? 0
+          ) + 1;
+          discoveryConfirmations.current.set(monumento.id, confirmations);
+
+          if (confirmations >= DISCOVERY_CONFIRMATION_COUNT) {
+            discoveredIds.current.add(monumento.id);
+            discoveryConfirmations.current.delete(monumento.id);
+            marcarEncontradoRef.current(monumento.id);
+            setDiscoveredMonument(monumento);
+          }
+        } else {
+          discoveryConfirmations.current.delete(monumento.id);
+        }
+      });
     }
 
     const oldPosition = lastAcceptedPos.current;
